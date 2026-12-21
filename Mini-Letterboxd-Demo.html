@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mini Letterboxd | 7 dakikalık demo</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--g:#56e6a2;--o:#ffb562;--line:#304151;--muted:#acc0d3;scroll-padding-top:82px}
+body{margin:0;background:#111922;color:#f2f6fa;font:16px/1.48 "Segoe UI",system-ui,sans-serif}
+.wrap{max-width:1140px;width:94%;margin:auto}
+nav{position:sticky;top:0;background:#111922fa;border-bottom:1px solid var(--line);z-index:1}
+nav div{display:flex;gap:20px;white-space:nowrap;overflow:auto;padding:16px 0;align-items:center}
+nav span{font-weight:800;margin-right:auto;letter-spacing:-.5px;font-size:19px}
+i{display:inline-block;height:12px;width:12px;background:var(--g);margin:0 20px 0 10px;border-radius:50%;box-shadow:-10px 0 var(--o),10px 0 #60beff}
+a{color:var(--g);text-underline-offset:4px}
+nav a{color:#d3e0ed;text-decoration:none;font-size:15px;font-weight:600}
+a:hover,nav a:hover{color:var(--o)}
+header{padding-top:24px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(25px,4vw,36px);letter-spacing:-1.2px}
+h2{font-size:25px;letter-spacing:-.6px;padding-top:8px}
+h3{font-size:18px}p{margin-top:6px;color:#d3dfeb}
+.sub{color:var(--muted);margin-bottom:18px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 326px;gap:28px;align-items:start}
+aside{position:sticky;top:83px;padding:18px;background:#1b2836;border-radius:12px;border:1px solid var(--line)}
+@media screen and (min-width:851px){aside{max-height:calc(100vh - 103px);overflow:auto}}
+aside h3{font-size:16px;color:var(--o);margin:18px 0 4px}
+aside h3:first-child{margin-top:0}
+aside p{font-size:15px}
+aside a{display:block;margin:7px 0;font-weight:600}
+section{border-top:1px solid var(--line);padding:16px 0;break-inside:avoid}
+section.step>div{margin-left:34px}
+label{display:flex;align-items:baseline;gap:11px;cursor:pointer;flex-wrap:wrap}
+label b{font-size:19px;line-height:1.25}
+input{width:20px;height:20px;align-self:center;margin:0 3px 0 0;accent-color:var(--g);cursor:pointer}
+.step:has(input:checked) b{color:var(--g);text-decoration:line-through}
+.step:has(input:checked)>div{display:none}
+time{font-weight:700;font-variant-numeric:tabular-nums;color:var(--o)}
+.say{color:var(--g);font-size:15px;border-left:2px solid var(--g);padding-left:10px;margin-top:9px}
+button{margin-top:18px;background:transparent;border:1px solid #7090a6;color:inherit;font:inherit;border-radius:8px;padding:6px 12px;cursor:pointer}
+button:hover{border-color:var(--g)}
+code{font:15px/1.6 Consolas,monospace;color:#ffcb8d;overflow-wrap:anywhere}
+pre{background:#0a1018;padding:12px 14px;border-radius:9px;white-space:pre-wrap;margin:10px 0;user-select:all}
+pre code{color:#d6e5f4}
+aside pre code{font-size:14px}
+article{margin-top:36px}
+.line{display:grid;grid-template-columns:2.1em 1fr;padding:14px 0;border-top:1px solid var(--line);break-inside:avoid}
+.line span{font-variant-numeric:tabular-nums;color:var(--muted);font-weight:600}
+.line code{font-size:16px;font-weight:600}
+.line p{margin-top:4px}
+#questions p{max-width:94ch}
+footer{border-top:1px solid var(--line);margin:30px 0 50px;padding:20px 0;font-size:14px}
+footer a{display:inline-block;margin:4px 14px 2px 0}
+@media(max-width:850px){.layout{grid-template-columns:1fr;gap:14px}aside{position:static;grid-row:1}nav div{gap:15px}nav span{display:none}label b{font-size:17px}section.step>div{margin-left:0}}
+@media print{body{background:white;color:black;font-size:11pt}.wrap{max-width:none;width:auto}nav,button{display:none}.layout{display:block}aside{position:static}pre,aside{background:white}body *{color:black!important}.step:has(input:checked)>div{display:block}.step:has(input:checked) b{text-decoration:none}article{break-before:page}code,.line code{font-size:10pt}h2{break-after:avoid}}
+</style></head>
+<body>
+<nav><div class="wrap"><span><i></i>Mini Letterboxd</span>
+<a href="#demo">7 dakikalık demo</a><a href="#questions">5 soru</a><a href="#file0">Dockerfile</a><a href="#file1">Compose</a><a href="#file2">Spring Boot</a></div></nav>
+<main class="wrap">
+<header id="demo"><h1>Mini Letterboxd canlı demosu</h1>
+<p class="sub">Adımı tamamlayınca kutuyu işaretle. Ayrıntıları tekrar açmak için işareti kaldır.</p></header>
+<form><div class="layout"><div><section class="step">
+<label><input type="checkbox"><time>0:00–0:40</time><b>Docker Hub’da imajı göster</b></label>
+<div><p>Depo adını, Public görünürlüğünü ve Tags altındaki 1.0 etiketini göster.</p><p class="say">İmajın herkesin indirebileceği sürümü burada.</p></div></section>
+<section class="step">
+<label><input type="checkbox"><time>0:40–1:25</time><b>Dockerfile’ı açıkla</b></label>
+<div><p>İki FROM satırını ve COPY --from=builder satırını göster. USER ve ENTRYPOINT ile bitir.</p><p class="say">İlk aşamada JAR üretiyorum. İkinci aşamada yalnızca çalışma ortamını ve JAR’ı kullanıyorum.</p></div></section>
+<section class="step">
+<label><input type="checkbox"><time>1:25–2:10</time><b>Servislerin bağlantısını göster</b></label>
+<div><p>Compose dosyasında image, ports, depends_on ve db-data satırlarını göster. .env.example ile application.properties dosyalarını aç.</p><p class="say">Web, Docker ağı üzerinden db:5432’ye bağlanıyor. PostgreSQL hazır olana kadar bekliyor.</p></div></section>
+<section class="step">
+<label><input type="checkbox"><time>2:10–3:30</time><b>Yerel imajı kaldır ve yeniden çek</b></label>
+<div><p>Önce Hub’da 1.0 etiketini doğrula. Komutları sırayla çalıştır.</p><pre><code>docker compose down
+docker rmi alpefesekerci/mini-letterboxd:1.0
+docker image ls alpefesekerci/mini-letterboxd:1.0
+docker compose up -d
+docker compose ps</code></pre><p class="say">Silme sonrası imaj listesi boş kalır. Ardından web için indirme, db için healthy ve web için Up görünmeli.</p></div></section>
+<section class="step">
+<label><input type="checkbox"><time>3:30–4:30</time><b>Ekle, listele ve sil</b></label>
+<div><p>18080’de Interstellar’a 5, Aftersun’a 4 yıldız verip ikisini ekle. Aftersun üstte görünür. Aftersun’ı sil, Interstellar’ı bırak.</p><p class="say">Interstellar ikinci açılışta arayacağım kayıt.</p></div></section>
+<section class="step">
+<label><input type="checkbox"><time>4:30–5:50</time><b>Kalıcılığı kanıtla</b></label>
+<div><p>Konteynerleri kaldır. Volume’u göster, servisleri tekrar başlat ve aynı tarayıcı sayfasını yenile.</p><pre><code>docker compose down
+docker volume ls
+docker compose up -d
+docker compose ps</code></pre><p class="say">docker_project_db-data listede kalır. Interstellar’ı yeniden eklemeden görmeliyim.</p></div></section>
+<section class="step">
+<label><input type="checkbox"><time>5:50–7:00</time><b>Volume’u açıkla ve soruları yanıtla</b></label>
+<div><p>db-data ile PostgreSQL veri dizini arasındaki bağlantıyı göster. Hoca isterse 8090 değişikliğini uygula.</p><pre><code>docker volume ls</code></pre><p class="say">Veriyi konteynerden bağımsız tutuyorum. PostgreSQL yeni konteynerde aynı dosyaları kullanıyor.</p></div></section></div>
+<aside><h3>Sunumdan önce</h3>
+<p>Docker Desktop’ı aç. İnterneti, Hub’da Public ve 1.0 etiketini, bilgisayarda da yerel imajı kontrol et. Proje klasöründeki aynı PowerShell penceresini kullan.</p>
+<pre><code>$env:APP_PORT="127.0.0.1:18080"
+docker compose config --quiet
+docker image ls alpefesekerci/mini-letterboxd:1.0</code></pre>
+<p>İmaj yoksa demodan önce <code>docker compose pull web</code> çalıştır. Hub’dan çekemiyorsan yerel imajı silme.</p>
+<h3>Demo bağlantıları</h3><a target="_blank" rel="noopener" href="https://hub.docker.com/r/alpefesekerci/mini-letterboxd/tags">Docker Hub etiketleri ↗</a><a target="_blank" rel="noopener" href="http://127.0.0.1:18080/">Film günlüğü · 18080 ↗</a>
+<h3>İki önemli uyarı</h3>
+<p>Şifreyi gösterebilecek <code>.env</code> dosyasını açma. Örnek olarak <code>.env.example</code> göster.</p>
+<p><code>docker compose down</code> konteynerleri ve proje ağını kaldırır, db-data kalır. <code>docker compose down -v</code> bu volume’u ve içindeki kayıtları da siler.</p>
+<button type="reset">İşaretleri temizle</button></aside></div></form>
+<article id="questions"><h2>Hocanın sorabileceği 5 soru</h2>
+<p class="sub">Port değişikliğini kalıcılık testinden sonra yaparsan sayfaları karıştırmazsın.</p><section><h3>1. Portu 8090 yapar mısın?</h3><p>PowerShell’de aşağıdaki komutları çalıştırırım. Bilgisayarımın portu 8090 olur, Spring Boot içeride 8080’i dinlemeye devam eder.</p><pre><code>$env:APP_PORT="127.0.0.1:8090"
+docker compose up -d
+docker compose ps</code></pre><p><a href="http://127.0.0.1:8090/" target="_blank" rel="noopener">8090’da aç ↗</a></p></section>
+<section><h3>2. Parolayı neden koda yazmadın?</h3><p>Public imajı herkes indirebilir. Compose parolayı yerel .env dosyasından alıp çalışırken iletir. .dockerignore derlemeye, .gitignore Git’e eklenmesini önler. .env parolayı şifrelemez.</p></section>
+<section><h3>3. DB_HOST neden db?</h3><p>Compose ağında db, PostgreSQL servisinin adıdır. Web konteynerinde localhost yazsam web konteynerinin kendisine bağlanmayı denerim.</p></section>
+<section><h3>4. Neden hem depends_on hem healthcheck var?</h3><p>healthcheck PostgreSQL’in bağlantı kabul ettiğini sınar. depends_on altındaki service_healthy ise bu kontrol geçene kadar web’in başlamasını bekletir.</p></section>
+<section><h3>5. Konteyneri sildin, kayıt nasıl geri geldi?</h3><p>Film kayıtları db-data volume’unda duruyor. down bu alanı koruyor ve up -d yeni PostgreSQL konteynerine aynı alanı bağlıyor.</p></section></article>
+<article id="file0"><h2>Dockerfile</h2><p class="sub">İmajın nasıl üretileceğini ve uygulamanın nasıl başlatılacağını tarif eder.</p><div class="line"><span>2</span><div><code>FROM maven:3.9-eclipse-temurin-17 AS builder</code><p>Maven ve Java 17 geliştirme araçlarını içeren imajla derleme aşamasını başlatırım. Bu aşamaya daha sonra dosya alabilmek için builder adını veririm.</p></div></div>
+<div class="line"><span>5</span><div><code>WORKDIR /build</code><p>Derleme aşamasında çalışma dizinim /build olur. Docker gerekirse bu dizini oluşturur.</p></div></div>
+<div class="line"><span>8</span><div><code>COPY pom.xml .</code><p>Maven’in bağımlılıkları ve derleme ayarlarını okuduğu pom.xml dosyasını /build içine kopyalarım. Nokta, geçerli çalışma dizinidir.</p></div></div>
+<div class="line"><span>11</span><div><code>COPY src/ src/</code><p>Projedeki Java kaynaklarını, ayarları ve HTML şablonunu /build/src altına kopyalarım.</p></div></div>
+<div class="line"><span>14</span><div><code>RUN mvn -B -ntp package</code><p>Maven kodu derler, varsa testleri çalıştırır ve target altında JAR paketini üretir. -B etkileşimsiz çalıştırır, -ntp dosya aktarımının ilerleme satırlarını gizler.</p></div></div>
+<div class="line"><span>17</span><div><code>FROM eclipse-temurin:17-jre-alpine</code><p>İkinci aşamayı Alpine Linux ve Java 17 çalışma ortamıyla başlatırım. Derleme için kullandığım Maven ve JDK son imaja taşınmaz.</p></div></div>
+<div class="line"><span>20</span><div><code>WORKDIR /app</code><p>Son imajın çalışma dizini /app olur. Sonraki kopyalama ve başlatma işlemleri bu dizini kullanır.</p></div></div>
+<div class="line"><span>23</span><div><code>COPY --from=builder /build/target/*.jar app.jar</code><p>builder aşamasındaki .jar uzantılı paketi /app/app.jar adıyla alırım. Bilgisayarımdaki target klasörünü kullanmam.</p></div></div>
+<div class="line"><span>26</span><div><code>USER 10001:10001</code><p>Java işlemini 10001 kullanıcı ve 10001 grup kimliğiyle çalıştırırım. Böylece uygulama konteynerde root yetkisi almaz.</p></div></div>
+<div class="line"><span>29</span><div><code>EXPOSE 8080</code><p>Uygulamanın konteyner içinde 8080 portunu kullandığını belirtirim. Bilgisayardan erişimi Compose dosyasındaki ports ayarı sağlar.</p></div></div>
+<div class="line"><span>32</span><div><code>ENTRYPOINT ["java", "-jar", "app.jar"]</code><p>Konteyner başlayınca java -jar app.jar komutunu doğrudan çalıştırırım. Java, çalıştırılabilir JAR’ın içindeki Spring Boot uygulamasını başlatır.</p></div></div></article>
+<article id="file1"><h2>docker-compose.yml</h2><p class="sub">Web ve veritabanı servislerini, aralarındaki bağı ve kalıcı diski tanımlar.</p><div class="line"><span>1</span><div><code>services:</code><p>Compose ile birlikte yöneteceğim servisleri bu başlığın altında tanımlarım.</p></div></div>
+<div class="line"><span>2</span><div><code>web:</code><p>Spring Boot uygulamasının servis adına web derim. Örneğin docker compose logs web bu servisin loglarını gösterir.</p></div></div>
+<div class="line"><span>3</span><div><code>image: alpefesekerci/mini-letterboxd:1.0</code><p>Web servisi alpefesekerci hesabındaki mini-letterboxd imajının 1.0 etiketini kullanır. build alanı bulunmaz ve imaj yerelde yoksa Compose onu Docker Hub’dan çeker.</p></div></div>
+<div class="line"><span>4</span><div><code>ports: ["${APP_PORT:-8080}:8080"]</code><p>Solda bilgisayarımın, sağda konteynerin portu vardır. APP_PORT boşsa veya tanımsızsa solda 8080 kullanılır, sağdaki 8080 sabit kalır.</p></div></div>
+<div class="line"><span>5</span><div><code>environment:</code><p>Bu bölümdeki değerleri web konteynerinin ortam değişkenleri olarak veririm. Spring Boot bu değerleri application.properties üzerinden okur.</p></div></div>
+<div class="line"><span>6</span><div><code>DB_HOST: db</code><p>Compose ağında PostgreSQL servisine db adıyla erişirim. Web konteynerinde localhost yazsaydım web konteynerinin kendisini göstermiş olurdum.</p></div></div>
+<div class="line"><span>7</span><div><code>DB_PORT: 5432</code><p>PostgreSQL’e Docker ağı içinde 5432 portundan bağlanırım. Bilgisayarımdaki yerel PostgreSQL portunu kullanmam.</p></div></div>
+<div class="line"><span>8</span><div><code>DB_NAME: ${DB_NAME:?DB_NAME gerekli}</code><p>Web uygulamasının bağlanacağı veritabanı adını alırım. :? ifadesi, değişken boşsa veya yoksa Compose’u belirtilen hata mesajıyla durdurur.</p></div></div>
+<div class="line"><span>9</span><div><code>DB_USER: ${DB_USER:?DB_USER gerekli}</code><p>Spring Boot’un veritabanına bağlanacağı kullanıcı adını alırım. Bu değer zorunludur.</p></div></div>
+<div class="line"><span>10</span><div><code>DB_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD gerekli}</code><p>Veritabanı parolasını çalıştırma sırasında web servisine veririm. Değer boşsa Compose başlamaz.</p></div></div>
+<div class="line"><span>11</span><div><code>depends_on:</code><p>Web servisini başlatmadan önce hangi bağımlılığın hazır olmasını bekleyeceğimi belirtirim.</p></div></div>
+<div class="line"><span>12</span><div><code>db:</code><p>Buradaki db, 15. satırda tanımlanan PostgreSQL servisine yapılan başvurudur.</p></div></div>
+<div class="line"><span>13</span><div><code>condition: service_healthy</code><p>Compose, başlangıçta db sağlıklı olana kadar web servisini bekletir. PostgreSQL’in yalnızca çalışmaya başlaması yetmez.</p></div></div>
+<div class="line"><span>15</span><div><code>db:</code><p>PostgreSQL konteynerini db adıyla ayrı bir servis olarak tanımlarım.</p></div></div>
+<div class="line"><span>16</span><div><code>image: postgres:16</code><p>Resmî PostgreSQL imajının 16 ana sürümünü kullanırım.</p></div></div>
+<div class="line"><span>17</span><div><code>environment:</code><p>Bu bölümdeki değişkenleri PostgreSQL imajı okur. İlk kurulum ayarları veri dizini boşken uygulanır.</p></div></div>
+<div class="line"><span>18</span><div><code>POSTGRES_DB: ${DB_NAME:?DB_NAME gerekli}</code><p>Boş veri diziniyle ilk başlangıçta oluşturulacak veritabanını belirtirim. Web servisinin DB_NAME değeriyle aynı adı kullanırım.</p></div></div>
+<div class="line"><span>19</span><div><code>POSTGRES_USER: ${DB_USER:?DB_USER gerekli}</code><p>İlk kurulumda oluşturulacak PostgreSQL yönetici hesabının adını belirtirim. Ödevde web de bu hesapla bağlanır.</p></div></div>
+<div class="line"><span>20</span><div><code>POSTGRES_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD gerekli}</code><p>İlk kurulumda bu hesabın parolasını belirlerim. Mevcut volume’da yalnızca .env dosyasını değiştirmek kayıtlı parolayı değiştirmez.</p></div></div>
+<div class="line"><span>21</span><div><code>volumes:</code><p>Bu başlık altında db konteynerine bağlanacak depolama alanlarını listelerim.</p></div></div>
+<div class="line"><span>22</span><div><code>- db-data:/var/lib/postgresql/data</code><p>db-data adlı volume’u PostgreSQL 16’nın veri dizinine bağlarım. Konteyner yeniden oluşturulunca aynı volume’daki film kayıtları geri gelir.</p></div></div>
+<div class="line"><span>23</span><div><code>healthcheck:</code><p>Docker’ın db servisinin hazır olup olmadığını nasıl kontrol edeceğini tanımlarım.</p></div></div>
+<div class="line"><span>24</span><div><code>test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]</code><p>CMD-SHELL komutu konteynerin komut yorumlayıcısında çalıştırır, pg_isready ise -U ile kullanıcıyı ve -d ile veritabanını seçerek sunucunun bağlantı kabul edip etmediğini kontrol eder. $$ değişkenleri Compose yerine konteynerin açmasını sağlar, bu kontrol parolanın doğruluğunu kanıtlamaz.</p></div></div>
+<div class="line"><span>25</span><div><code>interval: 5s</code><p>Docker, sağlık kontrolleri arasında 5 saniye bekler.</p></div></div>
+<div class="line"><span>26</span><div><code>retries: 10</code><p>Art arda 10 başarısız kontrolden sonra Docker db konteynerini unhealthy olarak işaretler. Bu ayar konteyneri kendiliğinden yeniden başlatmaz.</p></div></div>
+<div class="line"><span>28</span><div><code>volumes:</code><p>En dıştaki volumes başlığı, Compose projesinin kullanacağı isimli depolama alanlarını tanımlar.</p></div></div>
+<div class="line"><span>29</span><div><code>db-data:</code><p>db-data adını burada tanımlarım, 22. satırda konteynere bağlarım. Proje adı değişmezse docker volume ls çıktısında docker_project_db-data görünür.</p></div></div></article>
+<article id="file2"><h2>application.properties</h2><p class="sub">Spring Boot’un bağlantı ayarlarını ve JPA davranışını belirler.</p><div class="line"><span>1</span><div><code>spring.datasource.url=jdbc:postgresql://${DB_HOST}:${DB_PORT}/${DB_NAME}</code><p>PostgreSQL için JDBC bağlantı adresini sunucu, port ve veritabanı adından oluştururum. Bu projenin Docker ağındaki karşılığı jdbc:postgresql://db:5432/movie_diary olur.</p></div></div>
+<div class="line"><span>2</span><div><code>spring.datasource.username=${DB_USER}</code><p>Uygulamanın PostgreSQL’e bağlanırken kullanacağı kullanıcı adını DB_USER değişkeninden okurum.</p></div></div>
+<div class="line"><span>3</span><div><code>spring.datasource.password=${DB_PASSWORD}</code><p>Parolayı DB_PASSWORD değişkeninden okurum. Böylece parolayı kaynak koduna veya JAR dosyasına yazmam.</p></div></div>
+<div class="line"><span>4</span><div><code>spring.jpa.hibernate.ddl-auto=update</code><p>Hibernate, uygulama başlarken MovieLog sınıfına göre movie_logs tablosu eksikse oluşturur ve mevcut şemayı gerektiğinde güncellemeye çalışır. Film verilerini saklayan yer volume’dur.</p></div></div>
+<div class="line"><span>5</span><div><code>spring.jpa.open-in-view=false</code><p>JPA oturumunu HTML sayfası hazırlanırken açık tutmam. Thymeleaf’in göstereceği verileri önceden yüklerim.</p></div></div></article>
+<footer><b>Başvuru kaynakları</b><br>
+<a href="https://docs.docker.com/reference/dockerfile/">Dockerfile</a>
+<a href="https://maven.apache.org/ref/3.9.11/maven-embedder/cli.html">Maven</a>
+<a href="https://docs.docker.com/reference/compose-file/interpolation/">Compose değişkenleri</a>
+<a href="https://docs.docker.com/compose/how-tos/startup-order/">Başlatma sırası</a>
+<a href="https://docs.docker.com/reference/cli/docker/compose/down/">Compose down</a>
+<a href="https://www.postgresql.org/docs/16/app-pg-isready.html">pg_isready</a>
+<a href="https://hub.docker.com/_/postgres">PostgreSQL imajı</a>
+<a href="https://docs.spring.io/spring-boot/3.5/reference/data/sql.html">Spring Boot ve JPA</a>
+<a href="https://docs.spring.io/spring-boot/3.5/how-to/data-initialization.html">Tablo oluşturma</a>
+</footer></main></body></html>
