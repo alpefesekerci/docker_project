@@ -1,0 +1,29 @@
+services:
+  web:
+    image: alpefesekerci/mini-letterboxd:1.0
+    ports: ["${APP_PORT:-8080}:8080"]
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_NAME: ${DB_NAME:?DB_NAME gerekli}
+      DB_USER: ${DB_USER:?DB_USER gerekli}
+      DB_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD gerekli}
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: ${DB_NAME:?DB_NAME gerekli}
+      POSTGRES_USER: ${DB_USER:?DB_USER gerekli}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD gerekli}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      retries: 10
+
+volumes:
+  db-data:

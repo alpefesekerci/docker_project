@@ -1,0 +1,11 @@
+.env
+.env.*
+target/
+.git/
+.idea/
+.vscode/
+.github/
+*.log
+**/*.log
+**/.env
+**/.env.*
