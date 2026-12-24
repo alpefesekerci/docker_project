@@ -79,7 +79,7 @@ docker compose up -d
 docker compose ps</code></pre><p class="say">Silme sonrası imaj listesi boş kalır. Ardından web için indirme, db için healthy ve web için Up görünmeli.</p></div></section>
 <section class="step">
 <label><input type="checkbox"><time>3:30–4:30</time><b>Ekle, listele ve sil</b></label>
-<div><p>18080’de Interstellar’a 5, Aftersun’a 4 yıldız verip ikisini ekle. Aftersun üstte görünür. Aftersun’ı sil, Interstellar’ı bırak.</p><p class="say">Interstellar ikinci açılışta arayacağım kayıt.</p></div></section>
+<div><p>8080’de Interstellar’a 5, Aftersun’a 4 yıldız verip ikisini ekle. Aftersun üstte görünür. Aftersun’ı sil, Interstellar’ı bırak.</p><p class="say">Interstellar ikinci açılışta arayacağım kayıt.</p></div></section>
 <section class="step">
 <label><input type="checkbox"><time>4:30–5:50</time><b>Kalıcılığı kanıtla</b></label>
 <div><p>Konteynerleri kaldır. Volume’u göster, servisleri tekrar başlat ve aynı tarayıcı sayfasını yenile.</p><pre><code>docker compose down
@@ -91,11 +91,10 @@ docker compose ps</code></pre><p class="say">docker_project_db-data listede kal�
 <div><p>db-data ile PostgreSQL veri dizini arasındaki bağlantıyı göster. Hoca isterse 8090 değişikliğini uygula.</p><pre><code>docker volume ls</code></pre><p class="say">Veriyi konteynerden bağımsız tutuyorum. PostgreSQL yeni konteynerde aynı dosyaları kullanıyor.</p></div></section></div>
 <aside><h3>Sunumdan önce</h3>
 <p>Docker Desktop’ı aç. İnterneti, Hub’da Public ve 1.0 etiketini, bilgisayarda da yerel imajı kontrol et. Proje klasöründeki aynı PowerShell penceresini kullan.</p>
-<pre><code>$env:APP_PORT="127.0.0.1:18080"
-docker compose config --quiet
+<pre><code>docker compose config --quiet
 docker image ls alpefesekerci/mini-letterboxd:1.0</code></pre>
 <p>İmaj yoksa demodan önce <code>docker compose pull web</code> çalıştır. Hub’dan çekemiyorsan yerel imajı silme.</p>
-<h3>Demo bağlantıları</h3><a target="_blank" rel="noopener" href="https://hub.docker.com/r/alpefesekerci/mini-letterboxd/tags">Docker Hub etiketleri ↗</a><a target="_blank" rel="noopener" href="http://127.0.0.1:18080/">Film günlüğü · 18080 ↗</a>
+<h3>Demo bağlantıları</h3><a target="_blank" rel="noopener" href="https://hub.docker.com/r/alpefesekerci/mini-letterboxd/tags">Docker Hub etiketleri ↗</a><a target="_blank" rel="noopener" href="http://127.0.0.1:8080/">Film günlüğü · 8080 ↗</a>
 <h3>İki önemli uyarı</h3>
 <p>Şifreyi gösterebilecek <code>.env</code> dosyasını açma. Örnek olarak <code>.env.example</code> göster.</p>
 <p><code>docker compose down</code> konteynerleri ve proje ağını kaldırır, db-data kalır. <code>docker compose down -v</code> bu volume’u ve içindeki kayıtları da siler.</p>
